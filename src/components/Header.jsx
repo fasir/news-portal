@@ -1,8 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isShrunk, setIsShrunk] = useState(false);
 
@@ -53,7 +56,7 @@ export default function Header() {
       <div style={styles.topContainer}>
         {/* Brand Logo - Serif Editorial Style */}
         <div className="logo-container" style={styles.logoContainer}>
-          <a href="#" style={styles.logoLink}>
+          <a href="/" style={styles.logoLink}>
             <span style={styles.logoPrimary}>QATAR</span>
             <span style={styles.logoSecondary}>CHRONICLE</span>
           </a>
@@ -99,17 +102,20 @@ export default function Header() {
         style={styles.navigation}
       >
         <ul style={styles.navList}>
-          {navItems.map((item, idx) => (
-            <li key={idx} style={styles.navItem}>
-              <a 
-                href={item.href} 
-                style={styles.navLink}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {navItems.map((item, idx) => {
+            const resolvedHref = isHome ? item.href : (item.href === "#home" ? "/" : `/${item.href}`);
+            return (
+              <li key={idx} style={styles.navItem}>
+                <a 
+                  href={resolvedHref} 
+                  style={styles.navLink}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>

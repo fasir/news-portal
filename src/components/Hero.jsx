@@ -1,90 +1,45 @@
 "use client";
 
 import React from "react";
+import { getArticleBySlug } from "@/data/articles";
 
 export default function Hero() {
-  const mainArticle = {
+  const mainArticleRaw = getArticleBySlug("doha-welcomes-global-financial-leaders");
+  const mainArticle = mainArticleRaw ? {
+    ...mainArticleRaw,
     category: "ECONOMY",
-    title: "Doha Welcomes Global Financial Leaders for Milestone Investment Summit",
-    excerpt: "The summit opens in Doha's West Bay financial district, bringing together ministers, central bankers, and top tech executives. Discussions center around Qatar’s ambitious green energy investments, digital infrastructure initiatives, and strengthening the position of the Riyal.",
-    image: "/qatar-hero.png",
-    author: "Hassan Al-Thani",
-    authorAvatar: "/pr-officer.png",
-    date: "June 19, 2026",
-    readTime: "5 min read",
-    link: "#featured-story"
-  };
+    link: `/news/${mainArticleRaw.slug}`
+  } : {};
 
   const leftSubArticles = [
-    {
-      category: "Culture",
-      title: "Katara Cultural Village Announces Record Tourism Surge in Q1",
-      image: "/qatar-hero.png",
-      author: "Sanya Glek",
-      date: "June 19, 2026",
-      link: "#katara-tourism"
-    },
-    {
-      category: "Sustainability",
-      title: "Al Wakrah Clean Energy Plant Commences Commercial Operations",
-      image: "/clean-energy.png",
-      author: "Anna Silver",
-      date: "June 18, 2026",
-      link: "#clean-energy"
-    }
-  ];
+    getArticleBySlug("katara-tourism-surge"),
+    getArticleBySlug("al-wakrah-clean-energy")
+  ].filter(Boolean).map(art => ({
+    ...art,
+    category: art.tag,
+    link: `/news/${art.slug}`
+  }));
 
   const midArticles = [
-    {
-      category: "Aviation",
-      title: "Qatar Airways Expands Network with 15 New Global Routes in 2026",
-      image: "/trending-aviation.png",
-      author: "Hassan Al-Thani",
-      date: "June 19, 2026",
-      link: "#trend-1"
-    },
-    {
-      category: "Technology",
-      title: "Lusail City Rolls Out Smart Infrastructure Framework Powered by AI",
-      image: "/trending-tech.png",
-      author: "Sarah Mitchell",
-      date: "June 19, 2026",
-      link: "#trend-2"
-    }
-  ];
+    getArticleBySlug("qatar-airways-expansion"),
+    getArticleBySlug("lusail-smart-infrastructure")
+  ].filter(Boolean).map(art => ({
+    ...art,
+    category: art.tag,
+    link: `/news/${art.slug}`
+  }));
 
   const rightArticles = [
-    {
-      category: "Summit",
-      title: "Global Climate Summit Reaches Historic Decarbonization Pact",
-      date: "June 19, 2026",
-      link: "#decarbonization-pact"
-    },
-    {
-      category: "Technology",
-      title: "Doha Metro Rolls Out Interactive AI Passenger Guides in Main Stations",
-      date: "June 17, 2026",
-      link: "#metro-ai"
-    },
-    {
-      category: "Commerce",
-      title: "Supply Chain Digitization Restores Global Trade Stabilization",
-      date: "June 18, 2026",
-      link: "#supply-chain"
-    },
-    {
-      category: "Culture",
-      title: "Katara Amphitheater Announces International Autumn Arts Festival Lineup",
-      date: "June 19, 2026",
-      link: "#trend-3"
-    },
-    {
-      category: "Energy",
-      title: "Global Solar Capacity Surpasses Combined Hydroelectric Generation",
-      date: "June 16, 2026",
-      link: "#solar-capacity"
-    }
-  ];
+    getArticleBySlug("global-climate-summit"),
+    getArticleBySlug("doha-metro-ai-guides"),
+    getArticleBySlug("supply-chain-digitization"),
+    getArticleBySlug("katara-arts-festival"),
+    getArticleBySlug("global-solar-capacity")
+  ].filter(Boolean).map(art => ({
+    ...art,
+    category: art.tag,
+    link: `/news/${art.slug}`
+  }));
 
   return (
     <section id="home" style={{ marginBottom: "3.5rem" }}>

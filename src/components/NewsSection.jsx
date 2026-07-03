@@ -51,7 +51,7 @@ export default function NewsSection({ id, title, subtitle, articles }) {
                   </span>
                 </div>
                 <h4 className="curated-card-title">
-                  <a href={`#${article.title.replace(/\s+/g, '-').toLowerCase()}`}>
+                  <a href={`/news/${article.slug}`}>
                     {article.title}
                   </a>
                 </h4>
@@ -88,7 +88,7 @@ export default function NewsSection({ id, title, subtitle, articles }) {
                 </div>
                 
                 <h3 className="curated-solid-card-title">
-                  <a href={`#${midArticle.title.replace(/\s+/g, '-').toLowerCase()}`}>
+                  <a href={`/news/${midArticle.slug}`}>
                     {midArticle.title}
                   </a>
                 </h3>
@@ -131,7 +131,7 @@ export default function NewsSection({ id, title, subtitle, articles }) {
                 </div>
                 
                 <h4 className="curated-overlay-card-title">
-                  <a href={`#${rightArticles[0].title.replace(/\s+/g, '-').toLowerCase()}`}>
+                  <a href={`/news/${rightArticles[0].slug}`}>
                     {rightArticles[0].title}
                   </a>
                 </h4>
@@ -171,7 +171,7 @@ export default function NewsSection({ id, title, subtitle, articles }) {
                 </div>
                 
                 <h4 className="curated-solid-card-title" style={{ fontSize: "1.2rem" }}>
-                  <a href={`#${rightArticles[1].title.replace(/\s+/g, '-').toLowerCase()}`}>
+                  <a href={`/news/${rightArticles[1].slug}`}>
                     {rightArticles[1].title}
                   </a>
                 </h4>
