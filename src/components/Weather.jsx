@@ -43,19 +43,19 @@ export default function Weather() {
         {/* Left Side: Current Weather Hero */}
         <div className="weather-panel-card weather-hero-card">
           <div>
-            <span style={styles.locationLabel}>{weatherDetails.location}</span>
-            <h4 style={styles.conditionText}>{weatherDetails.condition}</h4>
-            <div style={styles.tempWrapper}>
-              <span style={styles.bigTemp}>
+            <span className="weather-location-label">{weatherDetails.location}</span>
+            <h4 className="weather-condition-text">{weatherDetails.condition}</h4>
+            <div className="weather-temp-wrapper">
+              <span className="weather-big-temp">
                 {unit === "C" ? weatherDetails.tempC : weatherDetails.tempF}
               </span>
-              <span style={styles.tempUnit}>°{unit}</span>
+              <span className="weather-temp-unit">°{unit}</span>
             </div>
           </div>
 
           {/* Large Sun Icon with pulse and spin animations */}
           <div className="weather-sun-icon-wrapper">
-            <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="var(--brand-accent)" strokeWidth="1.5" className="weather-sun-icon">
+            <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="weather-sun-icon">
               <circle cx="12" cy="12" r="5" fill="rgba(245, 158, 11, 0.05)"></circle>
               <path strokeLinecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
             </svg>
@@ -127,42 +127,3 @@ export default function Weather() {
     </section>
   );
 }
-
-const styles = {
-  locationLabel: {
-    fontFamily: "var(--font-display)",
-    fontSize: "0.75rem",
-    fontWeight: "800",
-    color: "var(--brand-primary)",
-    textTransform: "uppercase",
-    letterSpacing: "0.08em",
-  },
-  conditionText: {
-    fontFamily: "var(--font-serif)",
-    fontSize: "1.4rem",
-    fontWeight: "900",
-    color: "var(--text-primary)",
-    marginTop: "0.25rem",
-    lineHeight: "1.2",
-  },
-  tempWrapper: {
-    display: "flex",
-    alignItems: "flex-start",
-    marginTop: "0.75rem",
-  },
-  bigTemp: {
-    fontFamily: "var(--font-display)",
-    fontSize: "4rem",
-    fontWeight: "900",
-    lineHeight: "1",
-    color: "var(--text-primary)",
-    letterSpacing: "-0.04em",
-  },
-  tempUnit: {
-    fontFamily: "var(--font-display)",
-    fontSize: "1.5rem",
-    fontWeight: "800",
-    color: "var(--brand-primary)",
-    marginTop: "0.4rem",
-  }
-};

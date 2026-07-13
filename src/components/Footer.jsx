@@ -17,80 +17,80 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer style={styles.footer} id="footer">
-      <div style={styles.container}>
+    <footer className="np-footer" id="footer">
+      <div className="np-footer-container">
         
         {/* About column */}
-        <div style={styles.column}>
-          <div style={styles.logoWrapper}>
-            <span style={styles.logoPrimary}>QATAR</span>
-            <span style={styles.logoSecondary}>CHRONICLE</span>
+        <div className="np-footer-column">
+          <div className="np-footer-logo-wrapper">
+            <span className="np-footer-logo-primary">QATAR</span>
+            <span className="np-footer-logo-secondary">CHRONICLE</span>
           </div>
-          <p style={styles.aboutText}>
+          <p className="np-footer-about-text">
             Doha’s premier digital news publication delivering state-of-the-art reporting, opinion columns, and localized utilities.
           </p>
-          <div style={styles.socials}>
+          <div className="np-footer-socials">
             {["facebook", "twitter", "instagram", "linkedin"].map((net) => (
-              <a key={net} href={`#${net}`} style={styles.socialIcon} aria-label={`Follow on ${net}`}>
-                <span style={{ fontSize: "0.75rem", textTransform: "capitalize", fontWeight: "800" }}>{net[0]}</span>
+              <a key={net} href={`#${net}`} className="np-footer-social-icon" aria-label={`Follow on ${net}`}>
+                <span style={{ fontSize: "0.75rem", textTransform: "capitalize", fontWeight: "600" }}>{net[0]}</span>
               </a>
             ))}
           </div>
         </div>
 
         {/* Quick Links column */}
-        <div style={styles.column}>
-          <h4 style={styles.heading}>SECTIONS</h4>
-          <ul style={styles.linksList}>
-            <li><a href="#home" style={styles.link}>Home</a></li>
-            <li><a href="#around-qatar" style={styles.link}>Around Qatar</a></li>
-            <li><a href="#world" style={styles.link}>World News</a></li>
-            <li><a href="#classifieds" style={styles.link}>Classifieds</a></li>
-            <li><a href="#blogs" style={styles.link}>Opinion Columns</a></li>
-            <li><a href="#radio-stations" style={styles.link}>Radio Streams</a></li>
+        <div className="np-footer-column">
+          <h4 className="np-footer-heading">SECTIONS</h4>
+          <ul className="np-footer-links-list">
+            <li><a href="/" className="np-footer-link">Home</a></li>
+            <li><a href="/around-qatar" className="np-footer-link">Around Qatar</a></li>
+            <li><a href="/world" className="np-footer-link">World News</a></li>
+            <li><a href="/classifieds" className="np-footer-link">Classifieds</a></li>
+            <li><a href="/blogs" className="np-footer-link">Opinion Columns</a></li>
+            <li><a href="/radio-stations" className="np-footer-link">Radio Streams</a></li>
           </ul>
         </div>
 
         {/* Info / Contact column */}
-        <div style={styles.column}>
-          <h4 style={styles.heading}>CONTACT</h4>
-          <p style={styles.contactText}>
+        <div className="np-footer-column">
+          <h4 className="np-footer-heading">CONTACT</h4>
+          <p className="np-footer-contact-text">
             <strong>Address:</strong> Level 24, Tornado Tower, West Bay, Doha, Qatar
           </p>
-          <p style={styles.contactText}>
+          <p className="np-footer-contact-text">
             <strong>Tel:</strong> +974 4499 8800
           </p>
-          <p style={styles.contactText}>
+          <p className="np-footer-contact-text">
             <strong>Email:</strong> editorial@qatarchronicle.qa
           </p>
         </div>
 
         {/* Newsletter Column */}
-        <div style={styles.columnNewsletter}>
-          <h4 style={styles.heading}>DAILY BRIEFING</h4>
-          <p style={styles.briefText}>
+        <div className="np-footer-column">
+          <h4 className="np-footer-heading">DAILY BRIEFING</h4>
+          <p className="np-footer-brief-text">
             Subscribe to our editorial newsletter and receive breaking Qatar news straight to your inbox.
           </p>
           
           {subscribed ? (
-            <div style={styles.successBox}>
-              <span style={styles.successIcon}>✓</span>
-              <span style={styles.successText}>Successfully subscribed!</span>
+            <div className="np-footer-success-box">
+              <span className="np-footer-success-icon">✓</span>
+              <span className="np-footer-success-text">Successfully subscribed!</span>
             </div>
           ) : (
-            <form onSubmit={handleSubscribe} style={styles.form}>
+            <form onSubmit={handleSubscribe} className="np-footer-form">
               <input 
                 type="email" 
                 placeholder="Enter email address..." 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                style={styles.input}
+                className="np-footer-input"
                 required
                 id="newsletter-email-input"
               />
               <button 
                 type="submit" 
-                style={styles.subscribeBtn}
+                className="np-footer-subscribe-btn"
                 id="newsletter-submit-btn"
               >
                 Join
@@ -101,210 +101,16 @@ export default function Footer() {
 
       </div>
 
-      <div style={styles.bottomBar}>
-        <p style={styles.copy}>
+      <div className="np-footer-bottom-bar">
+        <p className="np-footer-copy">
           © {currentYear} Qatar Chronicle Media Group. All rights reserved. Registered in Qatar (CR No. 129481).
         </p>
-        <div style={styles.bottomLinks}>
-          <a href="#privacy" style={styles.bottomLink}>Privacy Policy</a>
-          <span style={styles.divider}>|</span>
-          <a href="#terms" style={styles.bottomLink}>Terms of Service</a>
+        <div className="np-footer-bottom-links">
+          <a href="#privacy" className="np-footer-bottom-link">Privacy Policy</a>
+          <span className="np-footer-divider">|</span>
+          <a href="#terms" className="np-footer-bottom-link">Terms of Service</a>
         </div>
       </div>
     </footer>
   );
 }
-
-const styles = {
-  footer: {
-    backgroundColor: "var(--bg-input)",
-    borderTop: "1px solid var(--border-color)",
-    padding: "3.5rem 2rem 2rem 2rem",
-    marginTop: "4rem",
-  },
-  container: {
-    maxWidth: "1300px",
-    margin: "0 auto",
-    display: "grid",
-    gridTemplateColumns: "1.2fr 0.8fr 1fr 1.2fr",
-    gap: "2.5rem",
-    paddingBottom: "2.5rem",
-    borderBottom: "1px solid var(--border-color)",
-  },
-  column: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1rem",
-  },
-  columnNewsletter: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1rem",
-  },
-  logoWrapper: {
-    display: "flex",
-    flexDirection: "column",
-    letterSpacing: "0.05em",
-  },
-  logoPrimary: {
-    fontFamily: "var(--font-display)",
-    fontWeight: "900",
-    fontSize: "1.3rem",
-    color: "var(--text-primary)",
-    lineHeight: "1.1",
-  },
-  logoSecondary: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.75rem",
-    fontWeight: "750",
-    color: "var(--brand-primary)",
-    letterSpacing: "0.3em",
-    marginTop: "0.1rem",
-  },
-  aboutText: {
-    fontSize: "0.85rem",
-    color: "var(--text-secondary)",
-    lineHeight: "1.6",
-    fontFamily: "var(--font-sans)",
-  },
-  socials: {
-    display: "flex",
-    gap: "0.4rem",
-  },
-  socialIcon: {
-    width: "28px",
-    height: "28px",
-    borderRadius: "0px", /* sharp boxes */
-    backgroundColor: "transparent",
-    border: "1px solid var(--border-color)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    color: "var(--text-secondary)",
-    transition: "var(--transition-fast)",
-    textDecoration: "none",
-  },
-  heading: {
-    fontFamily: "var(--font-display)",
-    fontSize: "0.75rem",
-    fontWeight: "900",
-    color: "var(--text-primary)",
-    letterSpacing: "0.12em",
-    position: "relative",
-    paddingBottom: "0.5rem",
-    borderBottom: "1px solid var(--border-color)",
-  },
-  linksList: {
-    listStyle: "none",
-    padding: 0,
-    margin: 0,
-    display: "flex",
-    flexDirection: "column",
-    gap: "0.6rem",
-  },
-  link: {
-    fontSize: "0.82rem",
-    color: "var(--text-secondary)",
-    transition: "var(--transition-fast)",
-    textDecoration: "none",
-    fontFamily: "var(--font-sans)",
-    ":hover": {
-      color: "var(--brand-primary)",
-    }
-  },
-  contactText: {
-    fontSize: "0.82rem",
-    color: "var(--text-secondary)",
-    lineHeight: "1.55",
-    fontFamily: "var(--font-sans)",
-  },
-  briefText: {
-    fontSize: "0.85rem",
-    color: "var(--text-secondary)",
-    lineHeight: "1.6",
-    fontFamily: "var(--font-sans)",
-  },
-  form: {
-    display: "flex",
-    gap: "0.4rem",
-    width: "100%",
-  },
-  input: {
-    flexGrow: 1,
-    backgroundColor: "var(--bg-color)",
-    border: "1px solid var(--border-color)",
-    borderRadius: "0px", /* sharp input box */
-    padding: "0.5rem 0.85rem",
-    color: "var(--text-primary)",
-    outline: "none",
-    fontSize: "0.8rem",
-    fontFamily: "var(--font-sans)",
-    transition: "var(--transition-fast)",
-  },
-  subscribeBtn: {
-    backgroundColor: "var(--text-primary)",
-    border: "none",
-    color: "var(--bg-color)",
-    padding: "0.5rem 1.25rem",
-    borderRadius: "0px", /* sharp borders */
-    fontWeight: "800",
-    fontSize: "0.8rem",
-    textTransform: "uppercase",
-    letterSpacing: "0.08em",
-    cursor: "pointer",
-    transition: "var(--transition-fast)",
-    fontFamily: "var(--font-display)",
-  },
-  successBox: {
-    backgroundColor: "transparent",
-    border: "1px solid var(--border-color)",
-    padding: "0.5rem 1rem",
-    borderRadius: "0px",
-    display: "flex",
-    alignItems: "center",
-    gap: "0.5rem",
-  },
-  successIcon: {
-    color: "var(--brand-primary)",
-    fontWeight: "800",
-  },
-  successText: {
-    color: "var(--text-primary)",
-    fontSize: "0.82rem",
-    fontWeight: "600",
-    fontFamily: "var(--font-sans)",
-  },
-  bottomBar: {
-    maxWidth: "1300px",
-    margin: "1.5rem auto 0 auto",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: "1rem",
-  },
-  copy: {
-    fontSize: "0.72rem",
-    color: "var(--text-muted)",
-    fontFamily: "var(--font-sans)",
-  },
-  bottomLinks: {
-    display: "flex",
-    gap: "0.75rem",
-    alignItems: "center",
-  },
-  bottomLink: {
-    fontSize: "0.72rem",
-    color: "var(--text-muted)",
-    textDecoration: "none",
-    transition: "var(--transition-fast)",
-    fontFamily: "var(--font-sans)",
-    ":hover": {
-      color: "var(--brand-primary)",
-    }
-  },
-  divider: {
-    color: "var(--border-color)",
-    fontSize: "0.72rem",
-  }
-};

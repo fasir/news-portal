@@ -56,7 +56,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     padding: "0 1rem",
-    fontWeight: "900",
+    fontWeight: "600",
     fontSize: "0.7rem",
     letterSpacing: "0.12em",
     zIndex: 1001,

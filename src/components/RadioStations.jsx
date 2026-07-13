@@ -122,6 +122,10 @@ export default function RadioStations() {
               src="/radio-studio.png" 
               alt="Radio Studio Microphone" 
               style={styles.micImage}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "/news-placeholder.png";
+              }}
             />
             <div style={styles.overlayText}>
               <span style={styles.onAir}>
@@ -200,9 +204,10 @@ const styles = {
     flexDirection: "column",
     gap: "0",
     border: "1px solid var(--border-color)",
-    borderRadius: "12px",
+    borderRadius: "16px",
     overflow: "hidden",
     backgroundColor: "var(--bg-card)",
+    boxShadow: "var(--shadow-premium)",
   },
   stationCard: {
     padding: "1.5rem",
@@ -212,9 +217,12 @@ const styles = {
     position: "relative",
     borderBottom: "1px solid var(--border-color)",
     backgroundColor: "var(--bg-card)",
+    transition: "var(--transition-smooth)",
   },
   activeCard: {
     background: "var(--bg-card-hover)",
+    borderLeft: "4px solid var(--brand-primary)",
+    paddingLeft: "calc(1.5rem - 4px)",
   },
   cardHeader: {
     display: "flex",
@@ -230,12 +238,12 @@ const styles = {
   stationName: {
     fontFamily: "var(--font-display)",
     fontSize: "1.15rem",
-    fontWeight: "800",
+    fontWeight: "600",
     color: "var(--text-primary)",
   },
   freqBadge: {
     fontSize: "0.65rem",
-    fontWeight: "800",
+    fontWeight: "600",
     color: "var(--brand-primary)",
     border: "1px solid var(--border-color)",
     padding: "0.15rem 0.45rem",
@@ -290,8 +298,9 @@ const styles = {
     flexDirection: "column",
     overflow: "hidden",
     border: "1px solid var(--border-color)",
-    borderRadius: "12px",
+    borderRadius: "16px",
     backgroundColor: "var(--bg-card)",
+    boxShadow: "var(--shadow-premium)",
   },
   micBgWrapper: {
     position: "relative",
@@ -314,7 +323,7 @@ const styles = {
     backgroundColor: "var(--brand-primary)",
     color: "#ffffff",
     fontSize: "0.62rem",
-    fontWeight: "900",
+    fontWeight: "600",
     padding: "0.2rem 0.5rem",
     borderRadius: "6px",
     letterSpacing: "0.08em",
@@ -337,21 +346,21 @@ const styles = {
   },
   nowPlayingLabel: {
     fontSize: "0.68rem",
-    fontWeight: "900",
+    fontWeight: "600",
     color: "var(--text-muted)",
     letterSpacing: "0.12em",
     fontFamily: "var(--font-display)",
   },
   activeName: {
     fontSize: "1.3rem",
-    fontWeight: "900",
+    fontWeight: "600",
     color: "var(--text-primary)",
     fontFamily: "var(--font-serif)",
   },
   activeFreq: {
     fontSize: "0.8rem",
     color: "var(--brand-primary)",
-    fontWeight: "700",
+    fontWeight: "500",
     fontFamily: "var(--font-display)",
   },
   controlRow: {
